@@ -1,0 +1,10 @@
+node_modules
+dist
+data
+state/*.json
+config.yaml
+.env
+*.log
+.git
+e2e
+coverage

@@ -1,0 +1,34 @@
+{
+  "name": "tag-for-rocketchat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Claude Tag-style team agent for Rocket.Chat: tag @claude in a channel, get the work done in the thread.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --disable-warning=ExperimentalWarning dist/index.js",
+    "dev": "tsx src/index.ts",
+    "setup": "tsx scripts/setup-anthropic.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "NODE_OPTIONS=--disable-warning=ExperimentalWarning vitest run",
+    "e2e": "tsx scripts/e2e.ts"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "croner": "^11.1.0",
+    "ws": "^8.23.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

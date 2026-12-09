@@ -1,0 +1,41 @@
+# Throwaway Rocket.Chat for the end-to-end test (npm run e2e). Mirrors a self-hosted
+# 8.9.0 + MongoDB 8.0 replica set; the admin account is created from environment.
+services:
+  mongo:
+    image: mongo:8.0
+    command: mongod --oplogSize 128 --replSet rs0 --bind_ip_all
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - "try { rs.status().ok } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'mongo:27017' }] }).ok }"
+      interval: 3s
+      timeout: 10s
+      retries: 30
+  rc:
+    image: rocketchat/rocket.chat:${RC_VERSION:-8.9.0}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "${RC_PORT:-3300}:3000"
+    environment:
+      PORT: "3000"
+      ROOT_URL: http://localhost:${RC_PORT:-3300}
+      MONGO_URL: mongodb://mongo:27017/rocketchat?replicaSet=rs0
+      MONGO_OPLOG_URL: mongodb://mongo:27017/local?replicaSet=rs0
+      ADMIN_USERNAME: e2eadmin
+      ADMIN_PASS: e2e-Admin-pass-1
+      ADMIN_EMAIL: e2eadmin@example.com
+      OVERWRITE_SETTING_Show_Setup_Wizard: completed
+      OVERWRITE_SETTING_API_Enable_Rate_Limiter: "false"
+      OVERWRITE_SETTING_DDP_Rate_Limit_IP_Enabled: "false"
+      OVERWRITE_SETTING_DDP_Rate_Limit_User_Enabled: "false"
+      OVERWRITE_SETTING_DDP_Rate_Limit_Connection_Enabled: "false"
+      OVERWRITE_SETTING_DDP_Rate_Limit_User_By_Method_Enabled: "false"
+      OVERWRITE_SETTING_DDP_Rate_Limit_Connection_By_Method_Enabled: "false"
+      OVERWRITE_SETTING_Accounts_TwoFactorAuthentication_Enabled: "false"
+      OVERWRITE_SETTING_Accounts_TwoFactorAuthentication_By_Email_Enabled: "false"
+      OVERWRITE_SETTING_Accounts_TwoFactorAuthentication_By_Email_Auto_Opt_In: "false"

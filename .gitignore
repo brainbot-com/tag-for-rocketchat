@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/
+state/*.json
+config.yaml
+.env
+*.log
+coverage/

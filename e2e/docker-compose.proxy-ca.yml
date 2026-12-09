@@ -1,0 +1,10 @@
+# Only needed when outbound HTTPS goes through a TLS-intercepting proxy (some CI and
+# sandbox networks). Rocket.Chat 7+ restricts messaging on workspaces that cannot reach
+# Rocket.Chat Cloud, so the test server must trust the proxy's CA:
+#   EXTRA_CA_FILE=/path/to/ca.pem docker compose -f e2e/docker-compose.yml -f e2e/docker-compose.proxy-ca.yml -p tag-e2e up -d
+services:
+  rc:
+    volumes:
+      - ${EXTRA_CA_FILE:?set EXTRA_CA_FILE}:/etc/ssl/extra-ca.pem:ro
+    environment:
+      NODE_EXTRA_CA_CERTS: /etc/ssl/extra-ca.pem

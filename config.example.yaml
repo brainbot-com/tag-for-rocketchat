@@ -1,0 +1,118 @@
+# tag-for-rocketchat configuration. Copy to config.yaml (or mount it at /app/config.yaml).
+# ${VAR} and ${VAR:-default} are replaced from the environment, so secrets stay in .env.
+
+rocketchat:
+  # Inside the same Docker network as Rocket.Chat use the service name, e.g. http://rc:3000
+  url: ${ROCKETCHAT_URL:-http://rc:3000}
+  # The address people use in the browser (ROOT_URL). Used for links Claude posts.
+  publicUrl: ${ROCKETCHAT_PUBLIC_URL:-https://chat.example.com}
+  username: claude
+  # Either a password, or a personal access token (userId + authToken). The token is preferred.
+  password: ${ROCKETCHAT_PASSWORD:-}
+  userId: ${ROCKETCHAT_USER_ID:-}
+  authToken: ${ROCKETCHAT_AUTH_TOKEN:-}
+  displayName: Claude
+  # Show the task next to the name ("Claude [fixing the deploy]"). Needs the bot role to
+  # have the message-impersonate permission.
+  useAliases: false
+
+anthropic:
+  stateFile: state/anthropic.json
+  # Workspace ID for "session trace" links in !status (Claude Console). "default" if unsure.
+  consoleWorkspace: default
+  defaultModel: claude-opus-5-5
+  # Sandbox network policy for the environment created on first start.
+  environment:
+    name: tag-for-rocketchat
+    networking: limited            # limited | unrestricted
+    allowedHosts: []               # e.g. [api.example.com]
+    allowPackageManagers: true
+    allowMcpServers: true
+
+runtime: managed-agents            # managed-agents | fake (no model calls; for tests and demos)
+
+storage:
+  path: data/tag.db
+
+# Settings apply in this order: defaults, then the bundles a scope lists, then the scope.
+defaults:
+  participation: auto              # mention_only | auto | always_awake | thread_per_message
+  effort: high                     # working sessions (threads, DMs)
+  routerEffort: low                # the channel session that triages top-level messages
+  allowFastMode: true
+  webSearch: true
+  webFetch: true
+  sessionBudgetUsd: 10             # hard cap per session (list price)
+  instructions: |
+    We are a small team. Be concise. Times are Europe/Berlin unless someone says otherwise.
+
+# Reusable groups of connectors and repositories.
+bundles:
+  engineering:
+    mcpServers:
+      # Credentials for MCP servers live in a Managed Agents vault (see docs/ADMIN.md);
+      # list the vault under vaultIds. "always_ask" posts an approval request per call.
+      - name: github
+        url: https://api.githubcopilot.com/mcp/
+        permission: always_ask
+    vaultIds: []                   # e.g. [vlt_...]
+    repositories:
+      - url: https://github.com/example/app
+        tokenEnv: GITHUB_TOKEN     # environment variable holding a token for this repository
+    webAllowedDomains: []
+
+# Per channel: key by "#name", "name" or the room ID.
+channels:
+  "#engineering":
+    bundles: [engineering]
+    instructions: Link pull requests in your final message.
+  "#random":
+    participation: mention_only
+  "#leadership":
+    enabled: false                 # Claude ignores this room entirely
+  "#support":
+    participation: thread_per_message
+    monthlySpendLimitUsd: 200
+    memberEdits: block             # members can't change participation from chat
+
+directMessages:
+  bundles: [engineering]
+groupDirectMessages:
+  allowCrossChannelPosting: false
+
+access:
+  allowedRoles: []                 # empty: every role except guests
+  allowedUsers: []
+  blockedUsers: []
+  allowGuests: false
+  approvals: anyone                # anyone | requester: who may answer an approval request
+
+spend:
+  monthlyLimitUsd: 1000            # whole server, per calendar month
+
+sessions:
+  channelSessions: true            # false: every mention starts a thread session directly
+  channelSessionIdleMinutes: 60
+  channelSessionMaxAgeHours: 24
+  archiveOnRestart: true
+  threadContextMessages: 30
+  approvalTimeoutMinutes: 60
+  streamIdleCloseSeconds: 120
+
+ambient:
+  debounceSeconds: 15
+  stopAfterMessages: 100
+  stopAfterDays: 10
+
+routines:
+  minIntervalMinutes: 60
+  followExpiryDays: 7
+  tickSeconds: 30
+
+intro: detailed                    # detailed | short | off
+
+http:
+  port: 8080
+  # Base URL that external systems use for webhook triggers. Only /hooks/* needs to be public.
+  publicUrl: ${PUBLIC_HOOKS_URL:-}
+  adminToken: ${ADMIN_TOKEN:-}
