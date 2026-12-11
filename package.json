@@ -1,0 +1,32 @@
+{
+  "name": "tag-for-rocketchat",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Rocket.Chat App that brings Claude Tag to Rocket.Chat: tag @claude in a channel, get the work done in the thread.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "package": "cd app && rc-apps package",
+    "deploy": "tsx scripts/deploy.ts",
+    "e2e": "tsx scripts/e2e.ts"
+  },
+  "dependencies": {
+    "croner": "^11.1.0"
+  },
+  "devDependencies": {
+    "@rocket.chat/apps-cli": "^1.14.0",
+    "@rocket.chat/apps-engine": "1.67.0",
+    "@rocket.chat/ui-kit": "1.2.0",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "typia": "9.7.2"
+  }
+}

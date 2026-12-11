@@ -1,0 +1,77 @@
+{
+    "id": "d178b337-0343-4d16-a3de-98f70972b176",
+    "version": "0.2.0",
+    "requiredApiVersion": "^1.67.0",
+    "iconFile": "icon.png",
+    "author": {
+        "name": "brainbot",
+        "homepage": "https://github.com/brainbot-com/tag-for-rocketchat",
+        "support": "https://github.com/brainbot-com/tag-for-rocketchat/issues"
+    },
+    "name": "Claude",
+    "nameSlug": "claude",
+    "classFile": "ClaudeTagApp.ts",
+    "description": "Claude as a teammate in Rocket.Chat, in the style of Claude Tag: tag @claude in a channel and it works in a thread under your message. Runs on Claude Managed Agents with your own Anthropic API key. Community app, not an official Anthropic product.",
+    "implements": [
+        "IPostMessageSent",
+        "IPostMessageUpdated",
+        "IPostMessageDeleted",
+        "IPostMessageReacted",
+        "IPostRoomUserJoined",
+        "IPostRoomUserLeave",
+        "IUIKitInteractionHandler"
+    ],
+    "permissions": [
+        {
+            "name": "user.read"
+        },
+        {
+            "name": "upload.read"
+        },
+        {
+            "name": "upload.write"
+        },
+        {
+            "name": "ui.interact"
+        },
+        {
+            "name": "ui.registerButtons"
+        },
+        {
+            "name": "server-setting.read"
+        },
+        {
+            "name": "room.read"
+        },
+        {
+            "name": "room.write"
+        },
+        {
+            "name": "message.read"
+        },
+        {
+            "name": "message.write"
+        },
+        {
+            "name": "threads.read"
+        },
+        {
+            "name": "role.read"
+        },
+        {
+            "name": "scheduler"
+        },
+        {
+            "name": "networking"
+        },
+        {
+            "name": "persistence"
+        },
+        {
+            "name": "slashcommand"
+        },
+        {
+            "name": "api"
+        }
+    ]
+}
