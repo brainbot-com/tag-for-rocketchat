@@ -1,19 +1,16 @@
 {
   "compilerOptions": {
-    "target": "ES2023",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "target": "ES2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "lib": ["ES2023"],
     "types": ["node"],
-    "outDir": "dist",
-    "rootDir": "src",
     "strict": true,
-    "noUncheckedIndexedAccess": false,
+    "noEmit": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "declaration": false,
-    "sourceMap": true,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "experimentalDecorators": true
   },
-  "include": ["src/**/*.ts"]
+  "include": ["test/**/*.ts", "scripts/**/*.ts", "vitest.config.ts"]
 }

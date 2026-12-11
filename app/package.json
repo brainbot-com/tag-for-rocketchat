@@ -1,0 +1,12 @@
+{
+  "name": "claude-tag-rocketchat-app",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Rocket.Chat App package root. Install dependencies from the repository root (npm install there); this folder holds only files that ship in the app.",
+  "dependencies": {
+    "croner": "^11.1.0"
+  },
+  "devDependencies": {
+    "@rocket.chat/apps-engine": "1.67.0"
+  }
+}

@@ -1,5 +1,7 @@
-# Throwaway Rocket.Chat for the end-to-end test (npm run e2e). Mirrors a self-hosted
-# 8.9.0 + MongoDB 8.0 replica set; the admin account is created from environment.
+# Throwaway Rocket.Chat 8.9.0 + MongoDB 8.0 replica set on http://localhost:3300, like a
+# self-hosted install; the admin account is created from environment. Without a license
+# the app installs here but cannot be enabled (private apps need Starter, Pro or
+# Enterprise), so the full e2e (npm run e2e) needs a licensed workspace.
 services:
   mongo:
     image: mongo:8.0
